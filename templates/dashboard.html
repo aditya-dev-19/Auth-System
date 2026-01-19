@@ -1,0 +1,220 @@
+{% extends 'base.html' %}
+
+{% block title %}Dashboard - INS Project{% endblock %}
+
+{% block content %}
+<div class="dashboard-container">
+    <div class="welcome-section">
+        <h2>✅ Login Successful!</h2>
+        <p class="welcome-message">Welcome to your dashboard, <strong>{{ username }}</strong></p>
+    </div>
+
+    <div class="dashboard-grid">
+        <div class="dashboard-card">
+            <div class="card-icon">👤</div>
+            <h3>User Information</h3>
+            <div class="info-list">
+                <div class="info-item">
+                    <span class="label">Username:</span>
+                    <span class="value">{{ username }}</span>
+                </div>
+                <div class="info-item">
+                    <span class="label">Email:</span>
+                    <span class="value">{{ email }}</span>
+                </div>
+                <div class="info-item">
+                    <span class="label">Status:</span>
+                    <span class="value status-active">Active</span>
+                </div>
+            </div>
+        </div>
+
+        <div class="dashboard-card">
+            <div class="card-icon">🔐</div>
+            <h3>Security</h3>
+            <div class="info-list">
+                <div class="info-item">
+                    <span class="label">Encryption:</span>
+                    <span class="value status-active">Enabled</span>
+                </div>
+                <div class="info-item">
+                    <span class="label">Last Login:</span>
+                    <span class="value">{{ user.last_login|date:"M d, Y H:i" }}</span>
+                </div>
+                <div class="info-item">
+                    <span class="label">Account Type:</span>
+                    <span class="value">{% if user.is_superuser %}Admin{% else %}Standard{% endif %}</span>
+                </div>
+            </div>
+        </div>
+
+        <div class="dashboard-card">
+            <div class="card-icon">📊</div>
+            <h3>Quick Stats</h3>
+            <div class="info-list">
+                <div class="info-item">
+                    <span class="label">Member Since:</span>
+                    <span class="value">{{ user.date_joined|date:"M d, Y" }}</span>
+                </div>
+                <div class="info-item">
+                    <span class="label">Session:</span>
+                    <span class="value status-active">Active</span>
+                </div>
+                <div class="info-item">
+                    <span class="label">Auth Method:</span>
+                    <span class="value">Django Auth</span>
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <div class="action-section">
+        <a href="{% url 'logout' %}" class="btn-logout">
+            Logout
+        </a>
+    </div>
+</div>
+
+<style>
+    .dashboard-container {
+        max-width: 1200px;
+        margin: 0 auto;
+        padding: var(--spacing-xl) var(--spacing-md);
+    }
+
+    .welcome-section {
+        text-align: center;
+        margin-bottom: var(--spacing-xl);
+        animation: fadeInUp 0.6s ease;
+    }
+
+    .welcome-section h2 {
+        font-size: 2.5rem;
+        margin-bottom: var(--spacing-sm);
+        background: linear-gradient(135deg, var(--success), var(--secondary-color));
+        -webkit-background-clip: text;
+        -webkit-text-fill-color: transparent;
+        background-clip: text;
+    }
+
+    .welcome-message {
+        font-size: 1.2rem;
+        color: var(--text-secondary);
+    }
+
+    .welcome-message strong {
+        color: var(--primary-color);
+        font-weight: 700;
+    }
+
+    .dashboard-grid {
+        display: grid;
+        grid-template-columns: repeat(auto-fit, minmax(300px, 1fr));
+        gap: var(--spacing-lg);
+        margin-bottom: var(--spacing-xl);
+    }
+
+    .dashboard-card {
+        background: var(--surface);
+        border: 1px solid var(--border);
+        border-radius: var(--radius-lg);
+        padding: var(--spacing-lg);
+        transition: all 0.3s ease;
+        animation: fadeInUp 0.6s ease;
+    }
+
+    .dashboard-card:hover {
+        transform: translateY(-5px);
+        box-shadow: var(--shadow-glow);
+        border-color: var(--primary-color);
+    }
+
+    .card-icon {
+        font-size: 3rem;
+        margin-bottom: var(--spacing-md);
+        text-align: center;
+    }
+
+    .dashboard-card h3 {
+        font-size: 1.5rem;
+        margin-bottom: var(--spacing-md);
+        color: var(--text-primary);
+        text-align: center;
+    }
+
+    .info-list {
+        display: flex;
+        flex-direction: column;
+        gap: var(--spacing-sm);
+    }
+
+    .info-item {
+        display: flex;
+        justify-content: space-between;
+        align-items: center;
+        padding: var(--spacing-xs) 0;
+        border-bottom: 1px solid var(--border);
+    }
+
+    .info-item:last-child {
+        border-bottom: none;
+    }
+
+    .info-item .label {
+        color: var(--text-secondary);
+        font-size: 0.9rem;
+        font-weight: 600;
+    }
+
+    .info-item .value {
+        color: var(--text-primary);
+        font-size: 0.95rem;
+    }
+
+    .status-active {
+        color: var(--success) !important;
+        font-weight: 700;
+    }
+
+    .action-section {
+        text-align: center;
+        margin-top: var(--spacing-xl);
+        animation: fadeInUp 0.8s ease;
+    }
+
+    .btn-logout {
+        display: inline-block;
+        background: linear-gradient(135deg, #ef4444, #dc2626);
+        color: white;
+        text-decoration: none;
+        padding: var(--spacing-sm) var(--spacing-xl);
+        border-radius: var(--radius-sm);
+        font-weight: 600;
+        font-size: 1rem;
+        transition: all 0.3s ease;
+    }
+
+    .btn-logout:hover {
+        transform: translateY(-2px);
+        box-shadow: 0 0 20px rgba(239, 68, 68, 0.4);
+    }
+
+    .btn-logout:active {
+        transform: translateY(0);
+    }
+
+    @media (max-width: 768px) {
+        .welcome-section h2 {
+            font-size: 2rem;
+        }
+
+        .welcome-message {
+            font-size: 1rem;
+        }
+
+        .dashboard-grid {
+            grid-template-columns: 1fr;
+        }
+    }
+</style>
+{% endblock %}
